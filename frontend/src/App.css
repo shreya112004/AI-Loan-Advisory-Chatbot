@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background: #eef2f7;
+  color: #111827;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.chat-card {
+  width: 100%;
+  max-width: 1000px;
+  height: 92vh;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  background: linear-gradient(135deg, #0f172a, #1d4ed8);
+  color: white;
+  padding: 32px;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.header p {
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.messages {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #f8fafc;
+}
+
+.message {
+  max-width: 78%;
+  padding: 18px 22px;
+  border-radius: 20px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  font-size: 0.97rem;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: #2563eb;
+  color: white;
+  border-bottom-right-radius: 8px;
+}
+
+.message.bot {
+  align-self: flex-start;
+  background: white;
+  color: #111827;
+  border: 1px solid #dbe4f0;
+  border-bottom-left-radius: 8px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.input-area {
+  display: flex;
+  gap: 14px;
+  padding: 24px;
+  border-top: 1px solid #e5e7eb;
+  background: white;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 16px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+.input-area input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.input-area button {
+  padding: 0 26px;
+  border: none;
+  border-radius: 14px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.input-area button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+  .chat-card {
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .header h1 {
+    font-size: 1.7rem;
+  }
+
+  .message {
+    max-width: 92%;
+  }
+
+  .input-area {
+    flex-direction: column;
+  }
+
+  .input-area button {
+    height: 52px;
+  }
+}
