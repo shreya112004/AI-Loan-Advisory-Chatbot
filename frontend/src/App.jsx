@@ -4,6 +4,7 @@ import './App.css'
 
 function App() {
   const [question, setQuestion] = useState('')
+
   const [messages, setMessages] = useState([
     {
       type: 'bot',
@@ -17,7 +18,7 @@ function App() {
 
     const userQuestion = question
 
-    setMessages(prev => [
+    setMessages((prev) => [
       ...prev,
       { type: 'user', text: userQuestion }
     ])
@@ -30,15 +31,12 @@ function App() {
         { question: userQuestion }
       )
 
-      setMessages(prev => [
+      setMessages((prev) => [
         ...prev,
-        {
-          type: 'bot',
-          text: response.data.answer
-        }
+        { type: 'bot', text: response.data.answer }
       ])
     } catch (error) {
-      setMessages(prev => [
+      setMessages((prev) => [
         ...prev,
         {
           type: 'bot',
@@ -47,6 +45,40 @@ function App() {
         }
       ])
     }
+  }
+
+  const renderMessage = (content) => {
+    if (typeof content === 'object' && content !== null) {
+      return (
+        <div className="answer-card">
+          {Object.entries(content).map(([key, value]) => (
+            <div key={key} className="answer-section">
+              <strong>{key}</strong>
+
+              {Array.isArray(value) ? (
+                <ul>
+                  {value.map((item, i) => (
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              ) : typeof value === 'object' ? (
+                <div className="nested-section">
+                  {Object.entries(value).map(([k, v]) => (
+                    <p key={k}>
+                      <b>{k}:</b> {v}
+                    </p>
+                  ))}
+                </div>
+              ) : (
+                <p>{value}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    return <p>{content}</p>
   }
 
   return (
@@ -63,7 +95,7 @@ function App() {
         <div className="messages">
           {messages.map((msg, index) => (
             <div key={index} className={`message ${msg.type}`}>
-              {msg.text}
+              {renderMessage(msg.text)}
             </div>
           ))}
         </div>
@@ -74,7 +106,9 @@ function App() {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Ask about loan eligibility, EMI, required documents, or policy rules..."
-            onKeyDown={(e) => e.key === 'Enter' && askQuestion()}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') askQuestion()
+            }}
           />
 
           <button onClick={askQuestion}>Ask</button>
